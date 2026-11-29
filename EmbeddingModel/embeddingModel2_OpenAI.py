@@ -5,8 +5,13 @@ load_dotenv()
 
 embedding = OpenAIEmbeddings(model='text-embedding-3-small', dimensions=32)
 
-response = embedding.aembed_query('Delhi is the capital of India.')
+documents = [
+    "delhi is the capital of india.",
+    "paris is the capital of france.",
+    "batman is a cat"
+]
+response = embedding.aembed_documents(documents)
 
 print(str(response))
 
-#converts text into embeddings, vector captures the sematic meaning of the sentence
+#to get embedding of multiple  texts use aembed_documents
